@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>logo-loader demo</title>
+<!-- Demo only: links the real templates so it always tests them.
+     Open this file from inside the skill folder. Each button reloads the
+     page with ?effect=..., which replays the loader. Session skipping is off here. -->
+<link rel="preload" as="image" href="sample-logo.svg">
+<link rel="stylesheet" href="../templates/loader.css">
+<script>
+  window.logoLoaderConfig = { oncePerSession: false, minShow: 2500, maxWait: 8000 };
+</script>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:#222;background:#f6f6f4}
+  main{max-width:720px;margin:0 auto;padding:48px 20px}
+  h1{font-size:22px;font-weight:600;margin:0 0 8px}
+  p{color:#555;line-height:1.7}
+  .effects{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+  .effects a{padding:8px 14px;border:1px solid #ccc;border-radius:8px;text-decoration:none;color:#222;background:#fff;font-size:14px}
+  .effects a.active{border-color:#EE8E5B;color:#C0612F}
+</style>
+</head>
+<body>
+<div id="logo-loader" class="ll ll--pulse" aria-hidden="true"
+     style="--ll-img:url('sample-logo.svg');--ll-ratio:1/1;--ll-width:120px;--ll-bg:#ffffff;--ll-accent:#EE8E5B">
+  <div class="ll__stage">
+    <img class="ll__img ll__img--base" src="sample-logo.svg" alt="" width="256" height="256" fetchpriority="high">
+    <img class="ll__img ll__img--top" src="sample-logo.svg" alt="" width="256" height="256">
+    <span class="ll__ring"></span>
+    <span class="ll__dots"><i></i><i></i><i></i></span>
+  </div>
+</div>
+<script>
+  (function(){
+    var allowed = ['pulse','ring','flip','bounce','shine','fill','draw','pop','dots'];
+    var fx = new URLSearchParams(location.search).get('effect');
+    if (allowed.indexOf(fx) === -1) fx = 'pulse';
+    var el = document.getElementById('logo-loader');
+    el.className = 'll ll--' + fx;
+    /* Demo only: the shine mask uses an inline data URI so it also works when
+       this file is opened from disk (browsers block file:// mask images via CORS).
+       In production, --ll-img must be an absolute or root-relative image URL. */
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 4 L56 18 L56 46 L32 60 L8 46 L8 18 Z" fill="#EE8E5B"/></svg>';
+    el.style.setProperty('--ll-img', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+    if (fx === 'draw') {
+      el.querySelector('.ll__stage').insertAdjacentHTML('afterbegin',
+        '<svg class="ll__svg" viewBox="0 0 64 64" aria-hidden="true">' +
+        '<path pathLength="1" d="M32 4 L56 18 L56 46 L32 60 L8 46 L8 18 Z" fill="#EE8E5B"/>' +
+        '<path pathLength="1" d="M22 22 L42 22 L22 42 L42 42" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>');
+      el.querySelectorAll('.ll__img').forEach(function(i){ i.remove(); });
+    }
+    window.__fx = fx;
+  })();
+</script>
+
+<main>
+  <h1>logo-loader demo</h1>
+  <p>點下面任一個效果會重新載入頁面並播放。這個示範頁固定顯示 2.5 秒，也關閉了「每個 session 只播一次」，方便反覆觀看。</p>
+  <nav class="effects" id="effects"></nav>
+  <p>效果：pulse 呼吸、ring 外環旋轉、flip 3D 翻轉、bounce 彈跳、shine 光澤掃過、fill 由下往上填滿、draw 線條描繪（需 inline SVG）、pop 彈出進場、dots 跳動點。</p>
+</main>
+
+<script>
+  ['pulse','ring','flip','bounce','shine','fill','draw','pop','dots'].forEach(function(f){
+    var a = document.createElement('a');
+    a.href = '?effect=' + f; a.textContent = f;
+    if (f === window.__fx) a.className = 'active';
+    document.getElementById('effects').appendChild(a);
+  });
+</script>
+<script src="../templates/loader.js"></script>
+</body>
+</html>

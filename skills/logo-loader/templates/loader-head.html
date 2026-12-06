@@ -1,0 +1,25 @@
+<!-- logo-loader head part. Must be inside <head>, as early as possible.
+     The <script> must stay INLINE (not an external file), or returning
+     visitors may see the loader flash before it is hidden.
+     Paste the full contents of loader.css where indicated
+     (or replace the <style> block with <link rel="stylesheet" href="{{CSS_URL}}"> in <head>). -->
+<link rel="preload" as="image" href="{{IMAGE_URL}}" fetchpriority="high">
+<style>
+/* {{PASTE loader.css HERE}} */
+</style>
+<noscript><style>#logo-loader{display:none!important}</style></noscript>
+<script>
+(function(){
+  /* Settings (all optional). */
+  var c = window.logoLoaderConfig = {
+    oncePerSession: true,            /* false = play on every page load */
+    storageKey: 'logo-loader:seen',  /* sessionStorage key */
+    minShow: 800,                    /* ms; minimum time on screen, counted from navigation start */
+    maxWait: 8000                    /* ms; hide even if the page has not finished loading */
+  };
+  if (!c.oncePerSession) return;
+  try {
+    if (sessionStorage.getItem(c.storageKey)) document.documentElement.classList.add('ll-skip');
+  } catch (e) {}
+})();
+</script>

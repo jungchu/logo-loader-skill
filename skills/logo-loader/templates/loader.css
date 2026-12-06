@@ -1,0 +1,147 @@
+/* logo-loader v1.0.0 | MIT License
+   Copy verbatim. Customize only through the CSS variables set in the
+   inline style of #logo-loader. Unused effect blocks (between
+   "=== effect: x ===" and "=== end: x ===") may be deleted. */
+
+/* === base === */
+#logo-loader{
+  --ll-bg:#ffffff;
+  --ll-ratio:1/1;
+  --ll-width:min(200px,60vw);
+  --ll-accent:#888888;
+  --ll-track:rgba(0,0,0,.08);
+  --ll-fade:.5s;
+  position:fixed;
+  inset:0;
+  z-index:2147483000;
+  display:grid;
+  place-items:center;
+  background:var(--ll-bg);
+  transition:opacity var(--ll-fade) ease,visibility var(--ll-fade) ease;
+  animation:ll-failsafe 0s linear 10s forwards;
+}
+#logo-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.ll-skip #logo-loader{display:none!important}
+@keyframes ll-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+#logo-loader .ll__stage{position:relative;width:var(--ll-width);aspect-ratio:var(--ll-ratio)}
+#logo-loader .ll__img,
+#logo-loader .ll__svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;display:block}
+#logo-loader .ll__img--top,
+#logo-loader .ll__ring,
+#logo-loader .ll__dots{display:none}
+/* === end: base === */
+
+/* === effect: pulse === */
+#logo-loader.ll--pulse .ll__img--base{animation:ll-pulse var(--ll-duration,1.6s) ease-in-out infinite}
+@keyframes ll-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.9);opacity:.55}}
+/* === end: pulse === */
+
+/* === effect: ring === */
+#logo-loader.ll--ring .ll__ring{
+  display:block;position:absolute;left:50%;top:50%;
+  width:calc(var(--ll-width) * 1.35);aspect-ratio:1/1;
+  margin:calc(var(--ll-width) * -.675) 0 0 calc(var(--ll-width) * -.675);
+  border-radius:50%;box-sizing:border-box;
+  border:3px solid var(--ll-track);border-top-color:var(--ll-accent);
+  animation:ll-spin var(--ll-duration,1s) linear infinite;
+}
+@keyframes ll-spin{to{transform:rotate(360deg)}}
+/* === end: ring === */
+
+/* === effect: flip === */
+#logo-loader.ll--flip .ll__stage{perspective:800px}
+#logo-loader.ll--flip .ll__img--base{animation:ll-flip var(--ll-duration,2s) ease-in-out infinite}
+@keyframes ll-flip{0%{transform:rotateY(0)}40%,50%{transform:rotateY(180deg)}90%,100%{transform:rotateY(360deg)}}
+/* === end: flip === */
+
+/* === effect: bounce === */
+#logo-loader.ll--bounce .ll__img--base{transform-origin:50% 100%;animation:ll-bounce var(--ll-duration,1.2s) cubic-bezier(.3,0,.3,1) infinite}
+@keyframes ll-bounce{
+  0%,100%{transform:translateY(0) scale(1,1)}
+  10%{transform:translateY(0) scale(1.06,.94)}
+  45%{transform:translateY(-18%) scale(.98,1.02)}
+  80%{transform:translateY(0) scale(1,1)}
+  90%{transform:translateY(0) scale(1.04,.96)}
+}
+/* === end: bounce === */
+
+/* === effect: shine === */
+#logo-loader.ll--shine .ll__stage{
+  overflow:hidden;
+  -webkit-mask:var(--ll-img) center / contain no-repeat;
+  mask:var(--ll-img) center / contain no-repeat;
+}
+#logo-loader.ll--shine .ll__stage::after{
+  content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:35%;
+  background:var(--ll-shine,rgba(255,255,255,.65));
+  transform:skewX(-20deg);
+  animation:ll-shine var(--ll-duration,2s) ease-in-out infinite;
+}
+@keyframes ll-shine{0%{left:-60%}60%,100%{left:130%}}
+/* === end: shine === */
+
+/* === effect: fill === */
+#logo-loader.ll--fill{--ll-finish-delay:.5s}
+#logo-loader.ll--fill .ll__img--base{filter:grayscale(1);opacity:var(--ll-ghost,.15)}
+#logo-loader.ll--fill .ll__img--top{display:block;clip-path:inset(100% 0 0 0);animation:ll-fill var(--ll-duration,2.2s) cubic-bezier(.65,0,.35,1) infinite}
+#logo-loader.ll--fill.is-loaded .ll__img--top{animation:ll-fill-done .5s ease-out forwards}
+@keyframes ll-fill{
+  0%{clip-path:inset(100% 0 0 0);opacity:1}
+  75%{clip-path:inset(0 0 0 0);opacity:1}
+  90%{clip-path:inset(0 0 0 0);opacity:1}
+  100%{clip-path:inset(0 0 0 0);opacity:0}
+}
+@keyframes ll-fill-done{to{clip-path:inset(0 0 0 0);opacity:1}}
+/* === end: fill === */
+
+/* === effect: draw (inline SVG only) === */
+#logo-loader.ll--draw{--ll-finish-delay:.5s}
+#logo-loader.ll--draw .ll__svg :is(path,circle,ellipse,rect,line,polyline,polygon){
+  stroke-dasharray:1;stroke-dashoffset:1;
+  fill-opacity:0;
+  animation:ll-draw var(--ll-duration,2.6s) ease-in-out infinite;
+}
+#logo-loader.ll--draw .ll__svg :is(path,circle,ellipse,rect,line,polyline,polygon):not([fill="none"]){
+  stroke:var(--ll-stroke,var(--ll-accent));
+  stroke-width:var(--ll-stroke-width,1);
+}
+#logo-loader.ll--draw .ll__svg [fill="none"]{animation-name:ll-draw-line}
+#logo-loader.ll--draw.is-loaded .ll__svg :is(path,circle,ellipse,rect,line,polyline,polygon){animation:ll-draw-done .5s ease-out forwards}
+#logo-loader.ll--draw.is-loaded .ll__svg [fill="none"]{animation-name:ll-draw-line-done}
+@keyframes ll-draw{
+  0%{stroke-dashoffset:1;fill-opacity:0;stroke-opacity:1}
+  55%{stroke-dashoffset:0;fill-opacity:0;stroke-opacity:1}
+  80%,100%{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0}
+}
+@keyframes ll-draw-line{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes ll-draw-done{to{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0}}
+@keyframes ll-draw-line-done{to{stroke-dashoffset:0}}
+/* === end: draw === */
+
+/* === effect: pop === */
+#logo-loader.ll--pop .ll__img--base{animation:ll-pop .7s cubic-bezier(.3,1.4,.5,1) both,ll-breathe var(--ll-duration,2s) ease-in-out .7s infinite}
+@keyframes ll-pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes ll-breathe{0%,100%{transform:scale(1)}50%{transform:scale(.95)}}
+/* === end: pop === */
+
+/* === effect: dots === */
+#logo-loader.ll--dots .ll__dots{display:flex;gap:8px;position:absolute;left:50%;top:calc(100% + 20px);transform:translateX(-50%)}
+#logo-loader.ll--dots .ll__dots i{width:8px;height:8px;border-radius:50%;background:var(--ll-accent);animation:ll-dot var(--ll-duration,1.2s) ease-in-out infinite}
+#logo-loader.ll--dots .ll__dots i:nth-child(2){animation-delay:calc(var(--ll-duration,1.2s) * .15)}
+#logo-loader.ll--dots .ll__dots i:nth-child(3){animation-delay:calc(var(--ll-duration,1.2s) * .3)}
+@keyframes ll-dot{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+/* === end: dots === */
+
+/* === reduced motion === */
+@media (prefers-reduced-motion:reduce){
+  #logo-loader .ll__stage,
+  #logo-loader .ll__stage *,
+  #logo-loader .ll__stage::after{animation:none!important}
+  #logo-loader.ll--fill .ll__img--top{clip-path:none}
+  #logo-loader.ll--shine .ll__stage::after{display:none}
+  #logo-loader.ll--draw .ll__svg :is(path,circle,ellipse,rect,line,polyline,polygon){stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0}
+  #logo-loader.ll--draw .ll__svg [fill="none"]{stroke-opacity:1}
+  #logo-loader.ll--dots .ll__dots i{opacity:.6}
+}
+/* === end: reduced motion === */

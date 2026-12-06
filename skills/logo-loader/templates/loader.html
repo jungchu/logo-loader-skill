@@ -1,0 +1,24 @@
+<!-- logo-loader markup. Place immediately after the opening <body> tag.
+     Replace every {{PLACEHOLDER}}. Change the effect by changing ONE class: ll--{{EFFECT}}.
+     Inline style: keep --ll-img, --ll-ratio, --ll-width, --ll-bg.
+     Add --ll-duration / --ll-accent only when the user specified them. -->
+<div id="logo-loader" class="ll ll--{{EFFECT}}" aria-hidden="true"
+     style="--ll-img:url('{{IMAGE_URL}}');--ll-ratio:{{RATIO}};--ll-width:{{WIDTH}};--ll-bg:{{BG_COLOR}}">
+  <div class="ll__stage">
+    <img class="ll__img ll__img--base" src="{{IMAGE_URL}}" alt="" width="{{IMG_W}}" height="{{IMG_H}}" fetchpriority="high">
+    <img class="ll__img ll__img--top" src="{{IMAGE_URL}}" alt="" width="{{IMG_W}}" height="{{IMG_H}}">
+    <span class="ll__ring"></span>
+    <span class="ll__dots"><i></i><i></i><i></i></span>
+  </div>
+</div>
+
+<!-- Variant for effect "draw" ONLY (requires the logo as inline SVG):
+     replace the two <img> lines above with the logo's <svg>, add class="ll__svg",
+     and add pathLength="1" to every path/circle/ellipse/rect/line/polyline/polygon.
+     Shapes that are lines (no fill) must carry the attribute fill="none".
+
+    <svg class="ll__svg" viewBox="0 0 64 64" aria-hidden="true">
+      <path pathLength="1" d="..." fill="#7F77DD"/>
+      <path pathLength="1" d="..." fill="none" stroke="#ffffff" stroke-width="4"/>
+    </svg>
+-->
