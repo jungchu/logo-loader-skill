@@ -31,7 +31,7 @@ AI 會問你還沒說明的設定，再交給你三段程式碼，分別貼到 `
 
 ### 預覽效果
 
-用瀏覽器打開 `examples/demo.html`，就可以切換九種效果。`shine` 效果用了 CSS mask，有些瀏覽器在直接打開本機檔案時會擋掉它；放到網站上或用本機伺服器打開就會正常。
+用瀏覽器打開 `examples/demo.html`，就可以切換九種效果。
 
 ### 授權
 
@@ -68,7 +68,7 @@ The AI will ask about any settings you have not mentioned, then give you three c
 
 ### Preview
 
-Open `examples/demo.html` in a browser to switch between the nine effects. The `shine` effect uses a CSS mask, which some browsers block when a file is opened directly from disk; it works normally on a website or through a local server.
+Open `examples/demo.html` in a browser to switch between the nine effects.
 
 ### License
 
