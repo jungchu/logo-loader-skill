@@ -6,7 +6,7 @@
 
 用 logo 或任何圖片做網頁載入畫面（preloader）。純 CSS 動畫，每個 session 只播一次，九種效果可以選。
 
-這是一個 [Agent Skill](https://agentskills.io)。完整說明、安裝方式和更新請見 GitHub：https://github.com/your-username/logo-loader-skill
+這是一個 [Agent Skill](https://agentskills.io)。完整說明、安裝方式和更新請見 GitHub：https://github.com/jungchu/logo-loader-skill
 
 ### 安裝
 
@@ -43,7 +43,7 @@ MIT License，詳見 `LICENSE`。
 
 Turn a logo or any image into a page loading screen (preloader). Pure CSS animation, plays once per session, with nine effects to choose from.
 
-This is an [Agent Skill](https://agentskills.io). Full documentation, installation options and updates are on GitHub: https://github.com/your-username/logo-loader-skill
+This is an [Agent Skill](https://agentskills.io). Full documentation, installation options and updates are on GitHub: https://github.com/jungchu/logo-loader-skill
 
 ### Installation
 

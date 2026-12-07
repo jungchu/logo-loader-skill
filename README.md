@@ -13,7 +13,7 @@
 #### 方法一：用 CLI 安裝（推薦）
  
 ```bash
-npx skills add your-username/logo-loader-skill
+npx skills add jungchu/logo-loader-skill
 ```
  
 CLI 會自動偵測你電腦上的 AI 工具（Claude Code、Cursor、Codex 等），並把 skill 安裝到對應的位置。
@@ -66,7 +66,7 @@ This is an [Agent Skill](https://agentskills.io) and works with any AI tool that
 #### Option 1: install with the CLI (recommended)
  
 ```bash
-npx skills add your-username/logo-loader-skill
+npx skills add jungchu/logo-loader-skill
 ```
  
 The CLI detects the AI tools on your computer (Claude Code, Cursor, Codex and others) and installs the skill in the right place for each.
